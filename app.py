@@ -152,11 +152,100 @@ def load_data():
 df_incidents = load_data()
 
 
+# # -----------------------------------------------------------------------------
+# # 3. TITLE SLIDE - OPTIMIZED LAYOUT
+# # -----------------------------------------------------------------------------
+
+# # 1. Custom CSS for Bolder Text and Title Box
+# st.markdown("""
+#     <style>
+#     /* --- TITLE BOX STYLING --- */
+#     .header-box {
+#         background-color: #0e1b3c; /* Camden Navy */
+#         padding: 30px;
+#         border-radius: 10px;
+#         border-left: 12px solid #d92828; /* Red Accent */
+#         color: white;
+#         text-align: center; /* CHANGED TO CENTER */
+#         box-shadow: 0px 6px 10px rgba(0,0,0,0.2);
+#         /* Ensure box fills height to match logo visual weight */
+#         height: 100%;
+#         display: flex;
+#         flex-direction: column;
+#         justify-content: center;
+#         align-items: center; /* Centers items horizontally in flex container */
+#     }
+    
+#     /* Large Title Font */
+#     .header-title {
+#         font-size: 42px !important;
+#         font-weight: 800;
+#         font-family: 'Helvetica Neue', 'Arial', sans-serif;
+#         margin-bottom: 10px;
+#         line-height: 1.1;
+#     }
+    
+#     /* Subtitle Font */
+#     .header-subtitle {
+#         font-size: 22px !important;
+#         font-weight: 400;
+#         color: #e0e0e0;
+#         margin: 0;
+#     }
+
+#     /* --- BODY TEXT STYLING (Make it Bolder) --- */
+    
+#     /* Make standard paragraphs darker and heavier */
+#     .stMarkdown p {
+#         font-size: 18px !important;
+#         font-weight: 500 !important; /* 500 is semi-bold */
+#         color: #000000 !important;   /* Pure black for contrast */
+#         line-height: 1.6;
+#     }
+    
+#     /* Make bullet points darker */
+#     .stMarkdown li {
+#         font-size: 18px !important;
+#         font-weight: 500 !important;
+#         color: #000000 !important;
+#     }
+    
+#     /* Make Headers pop */
+#     h3 {
+#         font-weight: 800 !important;
+#         color: #0e1b3c !important;
+#     }
+#     h4 {
+#         font-weight: 700 !important;
+#         color: #d92828 !important; /* Red accent for smaller headers */
+#     }
+#     </style>
+# """, unsafe_allow_html=True)
+
+# # 2. Create the Layout [1, 3]
+# col_logo, col_title = st.columns([1, 3], gap="medium", vertical_alignment="center")
+
+# with col_logo:
+#     # Replace "8.png" with your actual image path
+#     st.image("8.png", use_container_width=True)
+
+# with col_title:
+#     st.markdown("""
+#         <div class="header-box">
+#             <div class="header-title">Turning Threat into Opportunity:</div>
+#             <div class="header-title">A Protection Strategy for Camden</div>
+#             <div class="header-subtitle">Short, Medium, and Long-Term Strategic Planning Framework</div>
+#         </div>
+#     """, unsafe_allow_html=True)
+
+# st.markdown("---")
+import streamlit as st
+
 # -----------------------------------------------------------------------------
 # 3. TITLE SLIDE - OPTIMIZED LAYOUT
 # -----------------------------------------------------------------------------
 
-# 1. Custom CSS for Bolder Text and Title Box
+# 1. Custom CSS for Bolder Text, Title Box, and Recipient Note
 st.markdown("""
     <style>
     /* --- TITLE BOX STYLING --- */
@@ -166,14 +255,13 @@ st.markdown("""
         border-radius: 10px;
         border-left: 12px solid #d92828; /* Red Accent */
         color: white;
-        text-align: center; /* CHANGED TO CENTER */
+        text-align: center;
         box-shadow: 0px 6px 10px rgba(0,0,0,0.2);
-        /* Ensure box fills height to match logo visual weight */
         height: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        align-items: center; /* Centers items horizontally in flex container */
+        align-items: center;
     }
     
     /* Large Title Font */
@@ -193,31 +281,47 @@ st.markdown("""
         margin: 0;
     }
 
-    /* --- BODY TEXT STYLING (Make it Bolder) --- */
-    
-    /* Make standard paragraphs darker and heavier */
+    /* --- RECIPIENT DESIGNATION STYLING (New) --- */
+    .recipient-box {
+        margin-top: 20px;       /* Space between title and this note */
+        padding: 15px;
+        background-color: #f4f4f4; /* Very light grey for subtlety */
+        border-left: 6px solid #0e1b3c; /* Matching Navy Accent */
+        border-radius: 4px;
+        font-family: 'Georgia', 'Times New Roman', serif; /* Serif font for formality */
+        font-size: 16px;
+        color: #333;
+        text-align: center;
+        font-style: italic;
+    }
+
+    .recipient-name {
+        font-weight: 700;
+        color: #0e1b3c;
+        font-style: normal; /* Keep the name non-italic for emphasis */
+    }
+
+    /* --- BODY TEXT STYLING --- */
     .stMarkdown p {
         font-size: 18px !important;
-        font-weight: 500 !important; /* 500 is semi-bold */
-        color: #000000 !important;   /* Pure black for contrast */
+        font-weight: 500 !important;
+        color: #000000 !important;
         line-height: 1.6;
     }
     
-    /* Make bullet points darker */
     .stMarkdown li {
         font-size: 18px !important;
         font-weight: 500 !important;
         color: #000000 !important;
     }
     
-    /* Make Headers pop */
     h3 {
         font-weight: 800 !important;
         color: #0e1b3c !important;
     }
     h4 {
         font-weight: 700 !important;
-        color: #d92828 !important; /* Red accent for smaller headers */
+        color: #d92828 !important;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -237,6 +341,13 @@ with col_title:
             <div class="header-subtitle">Short, Medium, and Long-Term Strategic Planning Framework</div>
         </div>
     """, unsafe_allow_html=True)
+
+# 3. Add the Professional Recipient Designation Statement
+st.markdown("""
+    <div class="recipient-box">
+        This special report is designated for <span class="recipient-name">Jon Rowney, Chief Executive of Camden Council</span> only.
+    </div>
+""", unsafe_allow_html=True)
 
 st.markdown("---")
 
@@ -294,48 +405,48 @@ st.success(
 
 st.caption("Please refer to the accompanying map and station-area analysis for further context.")
 
-# -----------------------------------------------------------------------------
-# 3. Executive Summary Content (Existing)
-# -----------------------------------------------------------------------------
-st.markdown("---")
-st.subheader("📋 Executive Summary")
+# # -----------------------------------------------------------------------------
+# # 3. Executive Summary Content (Existing)
+# # -----------------------------------------------------------------------------
+# st.markdown("---")
+# st.subheader("📋 Executive Summary")
 
-col1, col2 = st.columns(2, gap="large")
+# col1, col2 = st.columns(2, gap="large")
 
-with col1:
-    st.markdown("**The Strategic Challenge**")
-    st.write(
-        """
-        Camden faces a critical opportunity to lead London in public safety. 
-        Current data indicates that despite increased police presence, 
-        **Camden remains a top-ranking borough for drug dealing offenses.** This persistence suggests that tactical deployment alone is insufficient 
-        and a robust strategic overhaul is required.
-        """
-    )
-    # Using warning/info box for emphasis
-    st.info(
-        "**Meeting Objective:** Develop a comprehensive **1-3-5 Year Plan** "
-        "to tackle local issues and establish a blueprint for cross-borough learning."
-    )
+# with col1:
+#     st.markdown("**The Strategic Challenge**")
+#     st.write(
+#         """
+#         Camden faces a critical opportunity to lead London in public safety. 
+#         Current data indicates that despite increased police presence, 
+#         **Camden remains a top-ranking borough for drug dealing offenses.** This persistence suggests that tactical deployment alone is insufficient 
+#         and a robust strategic overhaul is required.
+#         """
+#     )
+#     # Using warning/info box for emphasis
+#     st.info(
+#         "**Meeting Objective:** Develop a comprehensive **1-3-5 Year Plan** "
+#         "to tackle local issues and establish a blueprint for cross-borough learning."
+#     )
 
-with col2:
-    st.markdown("**Key Driver: Transport Infrastructure**")
-    st.write(
-        """
-        Our analysis identifies a primary structural catalyst for this issue:
-        **Proximity to Major Transport Hubs.**
-        """
-    )
-    st.markdown("""
-    * 🚄 **St Pancras International**
-    * 🚆 **King's Cross Station**
-    """)
-    st.caption(
-        "These hubs facilitate rapid 'in-and-out' access for offenders from across "
-        "the UK and Europe."
-    )
+# with col2:
+#     st.markdown("**Key Driver: Transport Infrastructure**")
+#     st.write(
+#         """
+#         Our analysis identifies a primary structural catalyst for this issue:
+#         **Proximity to Major Transport Hubs.**
+#         """
+#     )
+#     st.markdown("""
+#     * 🚄 **St Pancras International**
+#     * 🚆 **King's Cross Station**
+#     """)
+#     st.caption(
+#         "These hubs facilitate rapid 'in-and-out' access for offenders from across "
+#         "the UK and Europe."
+#     )
 
-st.markdown("---")
+# st.markdown("---")
 # -----------------------------------------------------------------------------
 # 4. INTERACTIVE STATION MAP (The Triangle)
 # -----------------------------------------------------------------------------
@@ -390,6 +501,62 @@ with col_info:
 #         st.plotly_chart(fig_growth, use_container_width=True)
 #         st.info("Major UK rail hub: Trains from King’s Cross go mainly to the north and east of England, including: York, Newcastle, Leeds, Edinburgh (Scotland), and Other destinations along the East Coast Main Line.")
 # st.markdown("---")
+    # elif station_selector == "Camden Town Station":
+    #     st.image("3.png", use_container_width=True)
+        
+    #     # --- CUSTOM COLORED CHART LOGIC ---
+        
+    #     fig_growth = go.Figure()
+
+    #     # 1. Blue Segment (2020 to 2021)
+    #     fig_growth.add_trace(go.Scatter(
+    #         x=["2020", "2021"],
+    #         y=[5.51, 9.12],
+    #         mode='lines+markers',
+    #         fill='tozeroy',  # Fills area to x-axis
+    #         line=dict(color='#1f77b4', width=3), # Blue
+    #         name="Recovery"
+    #     ))
+
+    #     # 2. Yellow Segment (2021 to 2022)
+    #     fig_growth.add_trace(go.Scatter(
+    #         x=["2021", "2022"],
+    #         y=[9.12, 17.34],
+    #         mode='lines+markers',
+    #         fill='tozeroy',
+    #         line=dict(color='#f1c40f', width=3), # Warning Yellow
+    #         name="Growth"
+    #     ))
+
+    #     # 3. Red Segment (2022 to 2023)
+    #     fig_growth.add_trace(go.Scatter(
+    #         x=["2022", "2023"],
+    #         y=[17.34, 18.81],
+    #         mode='lines+markers',
+    #         fill='tozeroy',
+    #         line=dict(color='#d92828', width=3), # Danger Red
+    #         name="High Traffic"
+    #     ))
+
+    #     # Update Layout to lock X-Axis and styling
+    #     fig_growth.update_layout(
+    #         title="📈 Explosive Passenger Growth",
+    #         height=300,
+    #         margin=dict(l=0, r=0, t=30, b=0),
+    #         showlegend=False, # Hide legend to keep it clean
+    #         xaxis=dict(
+    #             tickmode='array', # Forces Plotly to use only the ticks we provide
+    #             tickvals=["2020", "2021", "2022", "2023"], # Exact labels
+    #             showgrid=False
+    #         ),
+    #         yaxis=dict(
+    #             title="Passengers (Millions)",
+    #             showgrid=True,
+    #             gridcolor='#f0f0f0'
+    #         )
+    #     )
+
+    #     st.plotly_chart(fig_growth, use_container_width=True)
     elif station_selector == "Camden Town Station":
         st.image("3.png", use_container_width=True)
         
@@ -402,7 +569,7 @@ with col_info:
             x=["2020", "2021"],
             y=[5.51, 9.12],
             mode='lines+markers',
-            fill='tozeroy',  # Fills area to x-axis
+            fill='tozeroy',
             line=dict(color='#1f77b4', width=3), # Blue
             name="Recovery"
         ))
@@ -427,27 +594,68 @@ with col_info:
             name="High Traffic"
         ))
 
-        # Update Layout to lock X-Axis and styling
+        # Update Layout: Added 'annotations' section below
         fig_growth.update_layout(
             title="📈 Explosive Passenger Growth",
             height=300,
             margin=dict(l=0, r=0, t=30, b=0),
-            showlegend=False, # Hide legend to keep it clean
+            showlegend=False,
             xaxis=dict(
-                tickmode='array', # Forces Plotly to use only the ticks we provide
-                tickvals=["2020", "2021", "2022", "2023"], # Exact labels
+                tickmode='array',
+                tickvals=["2020", "2021", "2022", "2023"],
                 showgrid=False
             ),
             yaxis=dict(
                 title="Passengers (Millions)",
                 showgrid=True,
                 gridcolor='#f0f0f0'
-            )
+            ),
+            # --- NEW CODE STARTS HERE ---
+            annotations=[
+                # Blue Part Label (Anchored to 2020 value)
+                dict(
+                    x="2020", y=5.51,
+                    text="<b>Over 5 Million</b>",
+                    showarrow=True,
+                    arrowhead=2,
+                    ax=0, ay=-40, # Moves text up 40px
+                    font=dict(color='#1f77b4') # Matches Blue line
+                ),
+                # Yellow Part Label (Anchored to 2021 value)
+                dict(
+                    x="2021", y=9.12,
+                    text="<b>Over 9 Million</b>",
+                    showarrow=True,
+                    arrowhead=2,
+                    ax=0, ay=-40,
+                    font=dict(color='#f1c40f') # Matches Yellow line (darker for readability)
+                ),
+                                # Red Part Label (Anchored to 2023 value)
+                dict(
+                    x="2022", y=17.34,
+                    text="<b>Over 17 Million</b>",
+                    showarrow=True,
+                    arrowhead=2,
+                    ax=0, ay=-30,
+                    font=dict(color='#d92828') # Matches Red line
+                ),
+            
+                # Red Part Label (Anchored to 2023 value)
+                dict(
+                    x="2023", y=18.81,
+                    text="<b>Over 18 Million</b>",
+                    showarrow=True,
+                    arrowhead=2,
+                    ax=0, ay=-30,
+                    font=dict(color='#d92828') # Matches Red line
+                )
+            ]
+            # --- NEW CODE ENDS HERE ---
         )
 
         st.plotly_chart(fig_growth, use_container_width=True)
         
-        st.info("Major UK rail hub: Trains from King’s Cross go mainly to the north and east of England, including: York, Newcastle, Leeds, Edinburgh (Scotland), and Other destinations along the East Coast Main Line.")
+        st.info("According to CrystalRoof, the annual crime rate in the area around Camden Town Underground Station (Oct 2024–Sept 2025) is 1,597 crimes per 1,000 resident population. That’s very high by their scale.")
 
     st.markdown("---")
 # -----------------------------------------------------------------------------
