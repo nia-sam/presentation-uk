@@ -336,7 +336,7 @@ with col_logo:
 with col_title:
     st.markdown("""
         <div class="header-box">
-            <div class="header-title">Turning Threat into Opportunity:</div>
+            <div class="header-title">Turning Problem into Opportunity:</div>
             <div class="header-title">A Protection Strategy for Camden</div>
             <div class="header-subtitle">Short, Medium, and Long-Term Strategic Planning Framework</div>
         </div>
@@ -345,7 +345,7 @@ with col_title:
 # 3. Add the Professional Recipient Designation Statement
 st.markdown("""
     <div class="recipient-box">
-        This special report is designated for <span class="recipient-name">Jon Rowney, Chief Executive of Camden Council</span> only.
+        This special report is restricted to <span class="recipient-name">Jon Rowney, Chief Executive of Camden Council</span> only.
     </div>
 """, unsafe_allow_html=True)
 
@@ -362,7 +362,7 @@ st.write(
     Camden has a significant opportunity to set a positive example among London boroughs by tackling a challenge 
     that requires not only local action but also the attention of central government and the Mayor of London. 
     **Current police data consistently ranks Camden among the highest boroughs for drug-related activity**, 
-    creating an urgent need for a specialized approach.
+    creating an urgent need for a specialist approach.
     """
 )
 
